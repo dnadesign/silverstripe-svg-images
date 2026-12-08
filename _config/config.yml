@@ -45,3 +45,7 @@ SilverStripe\Assets\File:
 #Injector:
 #  Image:
 #    class: SVGImage
+
+SilverStripe\Core\Injector\Injector:
+  SilverStripe\Assets\Upload:
+    class: Sunnysideup\SilverStripeSvg\SVGUpload
