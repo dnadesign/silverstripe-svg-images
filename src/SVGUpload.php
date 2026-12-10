@@ -23,9 +23,10 @@ class SVGUpload extends Upload
 
         $sanitizer = new Sanitizer();
         $sanitizer->removeRemoteReferences(true);
-        $clean = $sanitizer->sanitize(file_get_contents($tmpFile['tmp_name']));
+        $dirty = file_get_contents($tmpFile['tmp_name']);
+        $clean = $dirty ? $sanitizer->sanitize($dirty) : false;
 
-        if ($clean === false || file_put_contents($tmpFile['tmp_name'], $clean) === false) {
+        if (!$clean || file_put_contents($tmpFile['tmp_name'], $clean) === false) {
             $this->errors[] = _t(__CLASS__ . '.INVALIDSVG', 'The SVG file could not be read');
             return false;
         }
